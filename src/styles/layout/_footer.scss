@@ -1,4 +1,42 @@
-// _footer.scss
-@use "../abstracts/mixins" as *;
+@use "../abstracts" as *;
 
-.u-footer { @include container(); padding: 24px 0; border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; }
+.footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+
+  &__container {
+    @include container($container-max, $space-4);
+    @include flex(column, space-between, center, rem($space-3));
+    padding-block: rem($space-5);
+
+    @include respond-to(md) {
+      @include container($container-max, $space-6);
+      flex-direction: row;
+    }
+  }
+
+  &__copyright {
+    color: var(--color-muted);
+    @include typography(13, 400, 1.4);
+  }
+
+  &__list {
+    @include flex(row, center, center, rem($space-4), wrap);
+
+    @include respond-to(md) {
+      gap: rem($space-6);
+    }
+  }
+
+  &__link {
+    color: var(--color-muted);
+    @include typography(13, 500, 1.4);
+    @include transition(color);
+    @include focus-ring;
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+}

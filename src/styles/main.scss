@@ -1,10 +1,22 @@
-// Main SCSS entry
-@use "abstracts/variables";
-@use "abstracts/functions";
-@use "abstracts/mixins";
+@use "abstracts";
+@use "vendors";
+@use "themes/dark";
+@use "themes/light";
 @use "base/reset";
 @use "base/typography";
+@use "base/animations";
+@use "base/utilities";
 @use "layout/grid";
 @use "layout/header";
 @use "layout/footer";
+@use "components/button";
+@use "components/badge";
+@use "components/coin-card";
+@use "components/table";
+@use "components/form";
+@use "components/chart";
+@use "components/pagination";
 @use "pages/home";
+@use "pages/assets";
+@use "pages/details";
+@use "pages/profile";

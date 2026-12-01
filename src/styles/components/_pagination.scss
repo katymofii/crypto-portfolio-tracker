@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+
+.pagination {
+  margin-top: rem($space-6);
+
+  &__list {
+    @include flex(row, center, center, rem($space-2), wrap);
+  }
+
+  &__link {
+    @extend %interactive-control;
+    min-width: rem(34);
+    height: rem(34);
+    padding-inline: rem($space-3);
+    border-radius: rem($radius-sm);
+    color: var(--color-muted);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    @include typography(13, 600, 1);
+    @extend %tabular-nums;
+
+    &:hover {
+      color: var(--color-text);
+      border-color: var(--color-border-strong);
+    }
+
+    &--active {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-on-accent);
+
+      &:hover {
+        color: var(--color-on-accent);
+        background-color: var(--color-accent-hover);
+      }
+    }
+  }
+
+  &__dots {
+    padding-inline: rem($space-1);
+    color: var(--color-muted);
+    @include typography(14, 600, 1);
+  }
+}

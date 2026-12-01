@@ -90,10 +90,16 @@ Prompts.md
 - Accessible images (alt), forms with labels.  
 - (+) Extra: server-side templating (EJS/Pug) for repeated parts.
 
-## LAB 3 – SCSS & Responsive
-- SCSS 7–1, BEM.
-- Mixins & functions (grid, container, rem(), color helpers).
-- 3 breakpoints: 360–390 / 768 / ≥1280, responsive images.
+## LAB 3 – SCSS, Responsive Design & 7-1 Architecture
+- **7-1 SCSS Architecture (`src/styles/`):**
+  - `abstracts/`: design tokens (`_variables.scss`), `rem()`, `tint()`, `shade()` helpers (`_functions.scss`), `flex()`, `grid()`, `typography()`, `respond-to()`, `surface-card()`, `transition()`, and custom 12-column grid (`container`, `row`, `col`) mixins (`_mixins.scss`).
+  - `base/`: CSS reset (`_reset.scss`), typography (`_typography.scss`), keyframes (`appear`, `fade`, `slide`) and reduced-motion rules (`_animations.scss`), spacing/visibility utility classes and `@media print` styles (`_utilities.scss`).
+  - `components/`: BEM modules for buttons, badges, coin cards, responsive tables, forms/toggles, price charts, and pagination.
+  - `layout/`: custom grid classes (`_grid.scss`), sticky responsive header (`_header.scss`), and footer (`_footer.scss`).
+  - `pages/`: page-specific layouts for Dashboard (`_home.scss`), Assets (`_assets.scss`), Asset Details (`_details.scss`), and Profile (`_profile.scss`).
+  - `themes/`: CSS custom properties for dark (default) and light themes (`_dark.scss`, `_light.scss`).
+  - `vendors/`: vendor entry point (`_index.scss`).
+- **Responsive Design:** Mobile-first breakpoints (`360px`–`390px`, `768px`, `>=1280px`), responsive `<picture>` / WebP images with explicit dimensions, and `tabular-nums` alignment for financial figures.
 
 ## LAB 4 – JS + API (json-server)
 - axios-based API client, list + filters + search + sort.

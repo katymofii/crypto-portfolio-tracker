@@ -1,14 +1,62 @@
-// _variables.scss
-$u-space-1: 4px;
-$u-space-2: 8px;
-$u-space-3: 12px;
-$u-space-4: 16px;
-$u-space-5: 24px;
+$font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
-$u-font-base: 16px;
-$u-font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+$color-bg-dark: #0b111d;
+$color-surface-dark: #131c2e;
+$color-surface-elevated-dark: #182338;
+$color-surface-recessed-dark: #0f1726;
+$color-border-dark: #233049;
+$color-text-dark: #f1f5f9;
+$color-muted-dark: #8c9bb5;
 
-$u-color-bg: #0f172a;
-$u-color-text: #e2e8f0;
-$u-color-accent: #38bdf8;
-$u-color-muted: #94a3b8;
+$color-bg-light: #f4f6fa;
+$color-surface-light: #ffffff;
+$color-surface-elevated-light: #f8fafc;
+$color-surface-recessed-light: #eef2f7;
+$color-border-light: #d7e0ec;
+$color-text-light: #0f172a;
+$color-muted-light: #52627a;
+
+$color-accent: #2563eb;
+$color-positive: #10b981;
+$color-negative: #ef4444;
+$color-warning: #d97706;
+$color-white: #ffffff;
+
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 12px;
+$radius-pill: 9999px;
+
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-8: 32px;
+$space-10: 40px;
+$space-12: 48px;
+
+$spacers: (
+  0: 0,
+  1: $space-1,
+  2: $space-2,
+  3: $space-3,
+  4: $space-4,
+  5: $space-5,
+  6: $space-6,
+  8: $space-8
+);
+
+$breakpoints: (
+  sm: 360px,
+  md: 768px,
+  lg: 1280px
+);
+
+$container-max: 1240px;
+$grid-columns: 12;
+$grid-gutter: 20px;
+
+$transition-fast: 150ms;
+$transition-base: 220ms;

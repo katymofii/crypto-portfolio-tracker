@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+
+.chart-card {
+  @include surface-card(rem($space-5), rem($radius-lg));
+  @include flex(column, space-between, stretch, rem($space-5));
+
+  &__header {
+    @include flex(column, space-between, flex-start, rem($space-3));
+
+    @include respond-to(md) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &__title {
+    @include typography(16, 600, 1.3);
+    color: var(--color-text);
+  }
+
+  &__timeframes {
+    @include flex(row, flex-start, center, rem($space-1), wrap);
+  }
+
+  &__figure {
+    width: 100%;
+    border-radius: rem($radius-md);
+    overflow: hidden;
+    background-color: var(--color-surface-recessed);
+    border: 1px solid var(--color-border);
+
+    picture {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 840 / 320;
+    object-fit: cover;
+  }
+}

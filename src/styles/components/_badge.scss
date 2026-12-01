@@ -1,0 +1,30 @@
+@use "../abstracts" as *;
+
+.coin-card__badge,
+.asset-details__badge,
+.user-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: rem(3) rem($space-2);
+  border-radius: rem($radius-sm);
+  @include typography(12, 600, 1.2);
+  @extend %tabular-nums;
+  white-space: nowrap;
+}
+
+.coin-card__badge--up,
+.asset-details__badge--positive,
+.user-card__badge {
+  @include badge-tone(var(--color-positive), var(--color-positive-bg), var(--color-positive-border));
+}
+
+.coin-card__badge--down,
+.asset-details__badge--negative {
+  @include badge-tone(var(--color-negative), var(--color-negative-bg), var(--color-negative-border));
+}
+
+.user-card__badge {
+  padding: rem(4) rem($space-3);
+  border-radius: rem($radius-pill);
+}

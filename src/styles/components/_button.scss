@@ -1,0 +1,93 @@
+@use "../abstracts" as *;
+
+.button {
+  @extend %interactive-control;
+  padding: rem(10) rem($space-5);
+  border-radius: rem($radius-sm);
+  @include typography(14, 600, 1.2);
+  white-space: nowrap;
+
+  &--primary {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+
+    &:hover {
+      background-color: var(--color-accent-hover);
+    }
+
+    &:active {
+      background-color: var(--color-accent-active);
+    }
+  }
+
+  &--secondary {
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text);
+    border-color: var(--color-border);
+
+    &:hover {
+      border-color: var(--color-border-strong);
+      background-color: var(--color-surface);
+    }
+  }
+
+  &--danger {
+    background-color: var(--color-negative-bg);
+    color: var(--color-negative);
+    border-color: var(--color-negative-border);
+
+    &:hover {
+      background-color: var(--color-negative);
+      color: var(--color-on-accent);
+      border-color: var(--color-negative);
+    }
+  }
+
+  &--small {
+    padding: rem(6) rem($space-3);
+    @include typography(13, 600, 1.2);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+
+    &:hover {
+      background-color: var(--color-accent-hover);
+    }
+  }
+}
+
+.filter-tab,
+.timeframe-btn {
+  @extend %interactive-control;
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  border-color: var(--color-border);
+  border-radius: rem($radius-sm);
+
+  &:hover {
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+  }
+}
+
+.filter-tab {
+  padding: rem($space-2) rem($space-4);
+  @include typography(13, 500, 1.2);
+
+  &--active {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}
+
+.timeframe-btn {
+  padding: rem(5) rem(10);
+  @include typography(12, 600, 1.2);
+  @extend %tabular-nums;
+
+  &--active {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}

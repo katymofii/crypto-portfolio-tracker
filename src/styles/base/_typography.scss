@@ -1,6 +1,25 @@
-// _typography.scss
-@use "../abstracts/functions" as *;
+@use "../abstracts" as *;
 
-h1 { font-size: rem(32); }
-h2 { font-size: rem(24); }
-p  { font-size: rem(16); line-height: 1.6; }
+h1 {
+  @include typography(24, 700, 1.2, -0.02em);
+
+  @include respond-to(md) {
+    @include typography(28, 700, 1.2, -0.025em);
+  }
+}
+
+h2 {
+  @include typography(18, 600, 1.3, -0.015em);
+
+  @include respond-to(md) {
+    @include typography(20, 600, 1.3, -0.015em);
+  }
+}
+
+h3 {
+  @include typography(15, 600, 1.35, -0.01em);
+}
+
+time {
+  @extend %tabular-nums;
+}

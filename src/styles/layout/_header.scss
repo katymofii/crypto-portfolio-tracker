@@ -1,6 +1,99 @@
-// _header.scss
-@use "../abstracts/mixins" as *;
+@use "../abstracts" as *;
 
-.u-header { border-bottom: 1px solid rgba(255,255,255,.1); }
-.u-nav { @include container(); @include flex-center(16px); justify-content: space-between; padding-block: 12px; }
-.u-menu { @include flex-center(12px); list-style: none; margin: 0; padding: 0; }
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+
+  &__container {
+    @include container($container-max, $space-4);
+    @include flex(row, space-between, center, rem($space-3), wrap);
+    padding-block: rem($space-3);
+
+    @include respond-to(md) {
+      @include container($container-max, $space-6);
+      flex-wrap: nowrap;
+      padding-block: rem($space-4);
+    }
+  }
+
+  &__logo {
+    @include typography(17, 700, 1.2, -0.02em);
+    color: var(--color-text);
+    white-space: nowrap;
+    @include flex(row, flex-start, center, rem($space-2));
+    @include focus-ring;
+
+    &::before {
+      content: "";
+      width: rem(10);
+      height: rem(10);
+      border-radius: rem(3);
+      background-color: var(--color-accent);
+      flex-shrink: 0;
+    }
+  }
+
+  &__nav {
+    order: 3;
+    width: 100%;
+    padding-top: rem($space-2);
+    border-top: 1px solid var(--color-border);
+
+    @include respond-to(md) {
+      order: 0;
+      width: auto;
+      padding-top: 0;
+      border-top: 0;
+      margin-right: auto;
+      margin-left: rem($space-8);
+    }
+  }
+
+  &__connect-btn {
+    padding: rem($space-2) rem($space-4);
+    @include typography(13, 600, 1.2);
+
+    @include respond-to(md) {
+      padding: rem(9) rem($space-5);
+      @include typography(14, 600, 1.2);
+    }
+  }
+}
+
+.nav {
+  &__list {
+    @include flex(row, space-between, center, rem($space-2));
+
+    @include respond-to(md) {
+      justify-content: flex-start;
+      gap: rem($space-6);
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    padding-block: rem($space-1);
+    color: var(--color-muted);
+    @include typography(13, 500, 1.3);
+    border-bottom: 2px solid transparent;
+    @include transition((color, border-color));
+    @include focus-ring;
+
+    @include respond-to(md) {
+      @include typography(14, 500, 1.3);
+    }
+
+    &:hover {
+      color: var(--color-text);
+    }
+
+    &--active {
+      color: var(--color-text);
+      font-weight: 600;
+      border-bottom-color: var(--color-accent);
+    }
+  }
+}

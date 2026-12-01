@@ -1,4 +1,43 @@
-// _grid.scss
-@use "../abstracts/mixins" as *;
+@use "../abstracts" as *;
 
-.container { @include container(); }
+.main {
+  @include container($container-max, $space-4);
+  flex: 1 0 auto;
+  padding-block: rem($space-6) rem($space-10);
+  animation: fade 220ms ease-out both;
+
+  @include respond-to(md) {
+    @include container($container-max, $space-6);
+    padding-block: rem($space-8) rem($space-12);
+  }
+}
+
+.l-container {
+  @include container;
+}
+
+.l-row {
+  @include row;
+}
+
+@for $i from 1 through $grid-columns {
+  .l-col-#{$i} {
+    @include col($i);
+  }
+}
+
+@include respond-to(md) {
+  @for $i from 1 through $grid-columns {
+    .l-col-md-#{$i} {
+      @include col($i);
+    }
+  }
+}
+
+@include respond-to(lg) {
+  @for $i from 1 through $grid-columns {
+    .l-col-lg-#{$i} {
+      @include col($i);
+    }
+  }
+}

@@ -1,0 +1,95 @@
+@use "../abstracts" as *;
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@each $key, $val in $spacers {
+  .u-mt-#{$key} {
+    margin-top: rem($val);
+  }
+
+  .u-mb-#{$key} {
+    margin-bottom: rem($val);
+  }
+
+  .u-p-#{$key} {
+    padding: rem($val);
+  }
+}
+
+.u-hidden {
+  display: none !important;
+}
+
+.u-show-md {
+  display: none;
+
+  @include respond-to(md) {
+    display: initial;
+  }
+}
+
+.u-show-lg {
+  display: none;
+
+  @include respond-to(lg) {
+    display: initial;
+  }
+}
+
+.u-hide-md {
+  @include respond-to(md) {
+    display: none;
+  }
+}
+
+@media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-elevated: #ffffff;
+    --color-surface-recessed: #ffffff;
+    --color-border: #cccccc;
+    --color-text: #000000;
+    --color-muted: #444444;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .header__nav,
+  .header__connect-btn,
+  .footer__nav,
+  .portfolio__actions,
+  .market__controls,
+  .pagination,
+  .trade-widget,
+  .user-card__actions,
+  .settings-card__footer,
+  .button,
+  form {
+    display: none !important;
+  }
+
+  .coin-card,
+  .chart-card,
+  .user-card,
+  .settings-card,
+  .market-stats__item {
+    border: 1px solid #cccccc;
+    break-inside: avoid;
+  }
+}

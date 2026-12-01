@@ -1,0 +1,30 @@
+@use "../abstracts" as *;
+
+.market {
+  @include flex(column, flex-start, stretch, rem($space-5));
+
+  &__controls {
+    @include flex(column, flex-start, stretch, rem($space-3));
+
+    @include respond-to(md) {
+      flex-direction: row;
+      align-items: center;
+      gap: rem($space-4);
+    }
+  }
+
+  &__filters {
+    @include flex(row, flex-start, center, rem($space-2), wrap);
+  }
+
+  &__table {
+    .table__cell:first-child {
+      color: var(--color-muted);
+      width: rem(48);
+    }
+
+    .table__cell:nth-child(5) {
+      color: var(--color-muted);
+    }
+  }
+}
