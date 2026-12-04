@@ -29,10 +29,16 @@
             <span class="user-card__badge" data-i18n="profile.verified">Verified Account</span>
 
             <div class="user-card__actions">
-              <button class="button button--secondary" type="button" data-i18n="profile.changeAvatar">
+              <button class="button button--secondary" type="button" data-action="copy-address">
+                Copy Address
+              </button>
+              <button class="button button--secondary" type="button" data-action="clear-cache">
+                Clear Cache
+              </button>
+              <button class="button button--secondary" type="button" data-action="change-avatar" data-i18n="profile.changeAvatar">
                 Change Avatar
               </button>
-              <button class="button button--danger" type="button" data-i18n="profile.logOut">
+              <button class="button button--danger" type="button" data-action="log-out" data-i18n="profile.logOut">
                 Log Out
               </button>
             </div>
@@ -43,18 +49,25 @@
               Preferences &amp; Security
             </h2>
 
-            <form class="settings-card__form" action="./profile.html" method="post">
+            <form class="settings-card__form" action="./profile.html" method="post" novalidate>
               <div class="form-field">
                 <label class="form-field__label" for="display-name" data-i18n="profile.displayName">
                   Display Name
                 </label>
-                <input
-                  class="form-field__input input"
-                  id="display-name"
-                  name="displayName"
-                  type="text"
-                  value="Dexter Morgan"
-                />
+                <div class="form-field__control">
+                  <input
+                    class="form-field__input input"
+                    id="display-name"
+                    name="displayName"
+                    type="text"
+                    required
+                    minlength="2"
+                    maxlength="40"
+                    pattern="^[A-Za-zА-Яа-яІіЇїЄє0-9\s'-]+$"
+                    value="Dexter Morgan"
+                  />
+                  <p class="form-field__error" data-error-for="display-name" role="alert"></p>
+                </div>
               </div>
 
               <div class="form-field">
@@ -72,13 +85,28 @@
                 <label class="form-field__label" for="notification-email" data-i18n="profile.email">
                   Notification Email
                 </label>
-                <input
-                  class="form-field__input input"
-                  id="notification-email"
-                  name="email"
-                  type="email"
-                  value="dex.crypto@gmail.com"
-                />
+                <div class="form-field__control">
+                  <input
+                    class="form-field__input input"
+                    id="notification-email"
+                    name="email"
+                    type="email"
+                    required
+                    maxlength="80"
+                    value="dex.crypto@gmail.com"
+                  />
+                  <p class="form-field__error" data-error-for="notification-email" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="ui-language" data-i18n="profile.language">
+                  Interface Language
+                </label>
+                <select class="form-field__select input" id="ui-language" name="language">
+                  <option value="en" selected>English</option>
+                  <option value="uk">Українська</option>
+                </select>
               </div>
 
               <div class="form-field form-field--checkbox">

@@ -101,11 +101,18 @@ Prompts.md
   - `vendors/`: vendor entry point (`_index.scss`).
 - **Responsive Design:** Mobile-first breakpoints (`360px`–`390px`, `768px`, `>=1280px`), responsive `<picture>` / WebP images with explicit dimensions, and `tabular-nums` alignment for financial figures.
 
-## LAB 4 – JS + API (json-server)
-- axios-based API client, list + filters + search + sort.
-- Pagination (buttons or infinite scroll).
-- Form with validation; localStorage cache.
-- (+) Optional: hash-router; debounce search; optimistic UI for likes.
+## LAB 4 – JS Interactivity & API (`json-server`)
+- **Running Locally:**
+  - Start mock API only: `npm run api` (`json-server --watch api/db.json --port 3000`).
+  - Start Vite + `json-server` together: `npm run dev:vite` (App on `http://localhost:5173`, API on `http://localhost:3000`).
+  - Static Live-preview fallback: `src/js/api/http.js` automatically falls back to `./db.json` + `localStorage` when `localhost:3000` is unreachable (e.g., GitHub Pages).
+- **Class-Based Architecture (`src/js/`):**
+  - `api/http.js` & `api/endpoints.js`: `axios` client + static fallback layer.
+  - `services/ItemService.js`: CRUD operations (`GET`, `POST`, `PATCH`) with in-memory + `localStorage` TTL caching and cache invalidation on mutations.
+  - `components/ListView.js`: Pure DOM rendering for Dashboard coin cards, transactions, Assets table rows, Loading spinners, Empty states, and Error/Retry UI.
+  - `components/Paginator.js` & `components/Toast.js`: Accessible pagination controls and toast notifications.
+  - `router.js`: Zero-dependency `HashRouter` (`#/list`, `#/item/:id`) synchronizing search, filter, sort, and page state with the URL hash.
+  - `pages/`: `DashboardPage`, `AssetsPage`, `AssetDetailsPage`, and `ProfilePage` controllers with HTML5 + custom JS form validation, `dayjs` timestamps, `data-i18n` language switching, and **Optimistic UI** watchlist toggling with automatic rollback on error.
 
 ---
 
