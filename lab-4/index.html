@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crypto Track — Dashboard</title>
+    <script type="module" crossorigin src="./assets/main-CxBrzoSL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BN0inWu3.css">
+  </head>
+  <body class="page">
+    <header class="header">
+  <div class="header__container">
+    <a class="header__logo" href="./index.html" aria-label="Crypto Track Home" data-i18n="brand.name">
+      Crypto Track
+    </a>
+
+    <nav class="header__nav nav" aria-label="Main navigation">
+      <ul class="nav__list">
+        <li class="nav__item">
+          <a
+            class="nav__link nav__link--active"
+            href="./index.html"
+            aria-current=&#34;page&#34;
+            data-i18n="nav.dashboard"
+          >
+            Dashboard
+          </a>
+        </li>
+        <li class="nav__item">
+          <a
+            class="nav__link "
+            href="./assets.html"
+            
+            data-i18n="nav.assets"
+          >
+            Assets
+          </a>
+        </li>
+        <li class="nav__item">
+          <a
+            class="nav__link "
+            href="./asset-details.html"
+            
+            data-i18n="nav.details"
+          >
+            Asset Details
+          </a>
+        </li>
+        <li class="nav__item">
+          <a
+            class="nav__link "
+            href="./profile.html"
+            
+            data-i18n="nav.profile"
+          >
+            Profile
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="header__connect-btn button button--primary" type="button" data-i18n="header.connect">
+      Connect
+    </button>
+  </div>
+</header>
+
+    <main class="main">
+      <section class="portfolio" aria-labelledby="portfolio-heading">
+        <div class="portfolio__header">
+          <div class="portfolio__balance">
+            <h1 class="portfolio__title" id="portfolio-heading" data-i18n="dashboard.title">
+              Portfolio Overview
+            </h1>
+            <p class="portfolio__label" data-i18n="dashboard.totalBalance">Total Balance</p>
+            <p class="portfolio__amount">$0.00</p>
+            <p class="portfolio__change portfolio__change--positive">+$0.00 (0.00%)</p>
+            <p class="portfolio__usdt" data-role="dashboard-usdt">Available: 2,500.00 USDT</p>
+          </div>
+
+          <div class="portfolio__actions">
+            <button class="button button--primary" type="button" data-action="deposit">
+              + Deposit USDT
+            </button>
+            <button class="button button--secondary" type="button" data-action="transfer" data-i18n="dashboard.send">
+              Send
+            </button>
+            <a class="button button--secondary" href="./assets.html#/list">
+              View All Assets
+            </a>
+          </div>
+        </div>
+
+        <section class="portfolio__assets" aria-labelledby="top-assets-heading">
+          <h2 class="portfolio__subtitle" id="top-assets-heading" data-i18n="dashboard.topAssets">
+            Top Assets
+          </h2>
+          <div class="portfolio__cards" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section class="transactions" aria-labelledby="transactions-heading">
+        <div class="section-bar">
+          <h2 class="transactions__title" id="transactions-heading" data-i18n="dashboard.recentTransactions">
+            Recent Transactions
+          </h2>
+          <div class="section-bar__actions">
+            <button class="button button--secondary" type="button" data-action="export-tx-csv">
+              Export CSV
+            </button>
+            <button class="button button--secondary" type="button" data-action="toggle-all-tx">
+              View All
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="transactions__table table">
+            <caption class="visually-hidden" data-i18n="dashboard.transactionsCaption">
+              List of recent cryptocurrency transactions
+            </caption>
+            <thead class="table__head">
+              <tr class="table__row">
+                <th class="table__header" scope="col" data-i18n="table.type">Type</th>
+                <th class="table__header" scope="col" data-i18n="table.asset">Asset</th>
+                <th class="table__header" scope="col" data-i18n="table.amount">Amount</th>
+                <th class="table__header" scope="col" data-i18n="table.change">Change</th>
+                <th class="table__header" scope="col" data-i18n="table.status">Status</th>
+                <th class="table__header" scope="col" data-i18n="table.time">Time</th>
+                <th class="table__header" scope="col" data-i18n="table.action">Action</th>
+              </tr>
+            </thead>
+            <tbody class="table__body" aria-live="polite"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+  <div class="footer__container">
+    <p class="footer__copyright" data-i18n="footer.copyright">
+      &copy; 2026 Crypto Track. All rights reserved.
+    </p>
+    <nav class="footer__nav" aria-label="Footer navigation">
+      <ul class="footer__list">
+        <li class="footer__item">
+          <a class="footer__link" href="./index.html" data-i18n="nav.dashboard">Dashboard</a>
+        </li>
+        <li class="footer__item">
+          <a class="footer__link" href="./assets.html" data-i18n="nav.assets">Assets</a>
+        </li>
+        <li class="footer__item">
+          <a class="footer__link" href="./asset-details.html" data-i18n="nav.details">Asset Details</a>
+        </li>
+        <li class="footer__item">
+          <a class="footer__link" href="./profile.html" data-i18n="nav.profile">Profile</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+  </body>
+</html>
